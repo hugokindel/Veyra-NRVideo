@@ -101,6 +101,24 @@ int wmain(int argc,wchar_t** argv){
         link.window.store(mirror);
         for(unsigned i=0;i<4&&ok;++i){ok=presentFrame(uint8_t(170+i));std::this_thread::sleep_for(std::chrono::milliseconds(17));}
         check(presenter.mirrorAttached(),"reattached",ok);
+        // Pre-blit (2.2.3): the blit, mirror draw included, is submitted ahead and
+        // the later present() only flips; the mirror must be presented by that flip.
+        {
+            bool prepared=false;const auto mirrorBefore=link.presented.load();const auto preparedBefore=presenter.preblitPrepared();
+            for(unsigned attempt=0;attempt<10&&ok&&!prepared;++attempt){
+                for(int y=0;y<frame->height;++y)for(int x=0;x<frame->width;++x){auto* p=frame->data[0]+size_t(y)*frame->linesize[0]+x*4;p[0]=210;p[1]=90;p[2]=140;p[3]=255;}
+                out={};++frameNo;ok=graph.process(frame,frameNo*16.666667,false,out,frameNo);
+                std::this_thread::sleep_for(std::chrono::milliseconds(30));
+                prepared=ok&&presenter.prepareAhead(ctx,ring,graph,out.videoSlot,false,true,0,false,.5f,out.batch.identity,{},-1);
+                ok=ok&&presenter.present(ctx,ring,graph,out.videoSlot,false,true,0,false,.5f,out.batch.identity,{},-1,false);pump();
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(20));
+            auto shown=presenter.mirrorPresentedResourceForTest();sink::RgbaImage image;
+            const bool read=shown&&sink::readRgba8(ctx,ring,shown.Get(),image);
+            int red=-1;if(read){const size_t at=(size_t(image.height/2)*image.width+image.width/2)*4;red=image.pixels[at];}
+            std::cout<<"MIRROR_PREBLIT prepared="<<prepared<<" preblitPrepared="<<presenter.preblitPrepared()<<" mirrorPresented="<<link.presented.load()<<" red="<<red<<std::endl;
+            check(prepared&&presenter.preblitPrepared()>preparedBefore&&link.presented.load()>mirrorBefore&&read&&std::abs(red-210)<=2,"preblit-flip-presents-mirror",ok);
+        }
         ok=presenter.prepareGraphChange()&&ring.drainQueue()&&ok;out={};graph.shutdown();
         presenter.close();
         check(engine::MirrorState(link.state.load())==engine::MirrorState::Waiting&&link.width.load()==0,"close-waiting",ok);

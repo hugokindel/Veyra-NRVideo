@@ -13,7 +13,7 @@ adds and how to take a new upstream release without losing it. If an upstream me
 | Full-feature build (every optional SDK of the official NVIDIA exe) | MIRROR doc, "Full-feature build" | configure log, dumpbin comparison |
 
 Branch `feature/mirror-output`. `origin` = this fork (push allowed), `upstream` = `Likely7/Veyra-NRVideo`
-(never push, comment or release there). Patch tags `v2.2.1-mirror1..4`, `v2.2.2-mirror1`; never move a pushed tag.
+(never push, comment or release there). Patch tags `v2.2.1-mirror1..4`, `v2.2.2-mirror1`, `v2.2.3-mirror1`; never move a pushed tag.
 
 ## Files the fork changes, and what to check in each after a merge
 
@@ -24,6 +24,14 @@ Textual conflicts are the easy part; the 2.2.1 merge merged cleanly and still br
   (new swap chain types, HDR output, scaling), make the mirror follow it. Since 2.2.2 the blit has two pipeline
   states (`pass_.pso` and `adaptiveBlit_` for the adaptive ultrawide view, ratio in `dims[14]`): the mirror
   computes its own `adaptiveWidthRatio` on the mirror client size and picks its own PSO.
+  Since 2.2.3 `presentImpl` has two more paths the mirror must follow: `fastCopy1to1` (plain `CopyResource`
+  when the window equals the work size; disabled while the mirror draws, `!mirrorDraw`) and the pre-blit
+  (`prepareAhead` records the blit early, `present()` later only calls `finishPresent`): `mirrorRecorded` is
+  carried in `PreparedFrame` and passed to `finishPresent`, which presents the mirror after the main flip.
+  The MirrorOutputGpuTests player window is 320x180 = work size, so it exercises the fast-copy guard, and
+  `preblit-flip-presents-mirror` covers the pre-blit.
+- Ctrl+M (mirror toggle) is a fixed key in `Main.qml`; 2.2.3 made the other shortcuts rebindable, so it is in the
+  `reserved` list of `QmlPlayerBridge::setShortcut` (`src/ui/bridge/Preferences.cpp`).
 - `src/engine/EngineController.cpp` (+ `EngineControllerImage.cpp`, `EngineController.h`): **every place a
   `VideoPresenter` is created, replaced or swapped must hand the mirror over** (`old->releaseMirror()`,
   `new->setMirror(&mirror_)`). 2.2.1 added the capture "promote" swap (raw -> enhanced presenter) and the mirror
