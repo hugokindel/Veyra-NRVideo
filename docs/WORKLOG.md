@@ -13,7 +13,7 @@
 - 冒烟：`tests/mirror-on-223`，`--mirror-window 4000,7000,11000 --exit-after 13000 sample.mp4`：attach、全屏、detach（presented=291），正常退出，启动器退出码 0。该运行未触发预先 blit（preblit=0/0/0），预先 blit 只由 GPU 测试覆盖。
 - 标签 `v2.2.3-mirror1`（`393dd40c`，已推送 fork），`v2.2.3` 标签同步到 fork。补丁 ZIP `Veyra-2.2.3-mirror1-NVIDIA-patch.zip`（SHA-256 `4ea1f495…1213`）、SHA256SUMS、RELEASE_NOTES 在 `D:/Projects/Veyra-work/releases/v2.2.3-mirror1`；解包核对 6 个文件哈希一致。GitHub Release 未创建；用户安装未替换。
 - 用户安装 `C:/Shared/Veyra`（用户要求，确认无 Veyra 进程且锁文件未占用）：新增 `versions/2.2.3`（官方原件逐文件一致）并覆盖 5 个补丁文件，官方原件备份 `versions/2.2.3/_pre-mirror-backup`；根目录 5 个文件换为官方 2.2.3，旧件备份 `versions/2.2.2/_pre-2.2.3-root-backup`。`versions/2.2.2`、`versions/2.2.1` 保留。未启动用户安装。
-- fork `main` 未快进：其上有 fork 自身 star-history 工作流提交 `c9902fda`（仅 `assets/star-history.svg`），与上游分叉，需用户决定是否强推到 `v2.2.3`。
+- fork `main`：用户同意后以 `--force-with-lease` 强推到 `v2.2.3`（`a5934c85`），丢弃 fork 自身 star-history 工作流提交 `c9902fda`（仅 `assets/star-history.svg`）。该工作流以后若再提交，下次同步前需同样处理（或在 fork 停用该工作流）。
 
 ## 2026-11-28 Fork：合并官方 2.2.2
 
