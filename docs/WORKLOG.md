@@ -11,6 +11,8 @@
 - 测试（PATH 加官方 2.2.3 `versions/2.2.3`，TEMP 在 `tmp/tests-223`）：镜像 GPU 全部检查通过 `MIRROR_RESULT passed=1 debugErrors=0`；VFG GPU 2521 项 0 失败；采集颜色 failures=0（含 4K Pro）；HDR 颜色 154 项 pass=1、0 失败（含 `HDR_P010_CHROMA_CENTRE`）。
 - 补丁审计：官方 2.2.3 NVIDIA 便携包 SHA-256 `b002e3d9…93e2` 与官方 SHA256SUMS 一致；比对 309 个产物，不同的为 exe、`Main.qml`、`ProPage.qml`、`YuvToLinearRgb.dxil`、`P210ToLinearRgb.dxil`。
 - 冒烟：`tests/mirror-on-223`，`--mirror-window 4000,7000,11000 --exit-after 13000 sample.mp4`：attach、全屏、detach（presented=291），正常退出，启动器退出码 0。该运行未触发预先 blit（preblit=0/0/0），预先 blit 只由 GPU 测试覆盖。
+- 标签 `v2.2.3-mirror1`（`393dd40c`，已推送 fork），`v2.2.3` 标签同步到 fork。补丁 ZIP `Veyra-2.2.3-mirror1-NVIDIA-patch.zip`（SHA-256 `4ea1f495…1213`）、SHA256SUMS、RELEASE_NOTES 在 `D:/Projects/Veyra-work/releases/v2.2.3-mirror1`；解包核对 6 个文件哈希一致。GitHub Release 未创建；用户安装未替换。
+- fork `main` 未快进：其上有 fork 自身 star-history 工作流提交 `c9902fda`（仅 `assets/star-history.svg`），与上游分叉，需用户决定是否强推到 `v2.2.3`。
 
 ## 2026-11-28 Fork：合并官方 2.2.2
 
