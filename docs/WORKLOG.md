@@ -10,6 +10,8 @@
 - 测试（PATH 加官方 2.2.5 `app`，TEMP 在 `tmp/tests-225`）：镜像 GPU `MIRROR_RESULT passed=1 debugErrors=0`（含 `MIRROR_PREBLIT`）；VFG GPU 2641 项 0 失败；采集颜色 failures=0（含 6 个 4K Pro）；HDR 颜色 154 项 pass=1、0 失败（含 `HDR_P010_CHROMA_CENTRE`）；`ctest -R veyra_live_timing` 通过；`frame-pacing-60hz-gate.py --mode virtual-60hz` PASS（锁定 1802 帧、真实丢帧 0、多刷新重复 0、上屏 1% Low 60 fps；证据 `tests/pacing-gate-225b`）。首次运行因测试目录缺 VFG runtime 而 30 fps 失败（`tests/pacing-gate-225`），加 `build/full/runtime` junction 后重跑通过。未与上游基线对比端到端延迟（镜像关闭时 fork 只多一次 `mirrorDraw` 判断）。
 - 补丁审计：官方 2.2.5 NVIDIA 便携包 SHA-256 `33570e69…5e4e` 与官方 SHA256SUMS 一致；`app/` 下逐文件比对 343 个产物，不同的仍是 exe、`Main.qml`、`ProPage.qml`、`YuvToLinearRgb.dxil`、`P210ToLinearRgb.dxil`。翻译目录编译进 exe（`:/i18n/catalog.json`），磁盘上的 `app/i18n/catalog.json` 不加载，不进补丁。
 - 冒烟：`tests/mirror-on-225`（官方包副本 + 补丁），经根目录 `Veyra.exe` 启动 `--mirror-window 4000,7000,11000 --exit-after 13000 sample.mp4`：attach、全屏切换、detach（presented=880），播放器与启动器退出码 0，日志无 ERROR。2.2.5 直接启动 `app/veyra_qml_ui.exe` 只转交给 `Veyra.exe` 并立即返回 0。
+- 标签 `v2.2.5-mirror1`（`56feab50`）与 `v2.2.4`、`v2.2.5` 已推送 fork。补丁 ZIP `Veyra-2.2.5-mirror1-NVIDIA-patch.zip`（SHA-256 `02e6af25…861b`）在 `D:/Projects/Veyra-work/releases/v2.2.5-mirror1`，解压后 5 个文件与冒烟副本一致。
+- 用户安装 `C:/Shared/Veyra`（用户要求，Veyra 已关闭、锁空闲，未启动）：从重新校验哈希的官方 ZIP 放入 `app/`（1911 个文件逐一比对，0 不符），覆盖 5 个补丁文件；根目录 5 个文件换为 2.2.5（`current-version.txt` = `2.2.5`、无 previous）。备份：`_mirror-backup/pre-2.2.5-root`（2.2.3 根文件）、`_mirror-backup/2.2.5-app-originals`（官方 5 个原件）。`runtime_local`、`logs`、`versions/2.2.1..2.2.3` 未动。
 
 ## 2026-12-04 Fork：合并官方 2.2.3
 

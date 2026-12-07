@@ -18,7 +18,7 @@
 
 - 基于官方 2.2.5（2026-12-07 合并 `v2.2.5`，含 2.2.4），加入[镜像窗口](MIRROR_WINDOW_2026-11-20.md)（扩展模式第二窗口，同一最终画面，两屏保留 HDR）与 [Elgato 4K Pro 色度修复](ELGATO_4K_PRO_CHROMA_2026-11-24.md)。全功能构建，exe 依赖（93 个 DLL）与官方 2.2.5 一致。
 - 2.2.5 补丁集合（与官方 2.2.5 NVIDIA 便携包 `app/` 逐文件 SHA-256 比对 343 个产物）：`app/veyra_qml_ui.exe`、`app/qml/Veyra/Main.qml`、`ProPage.qml`、`app/shaders/YuvToLinearRgb.dxil`、`app/shaders/P210ToLinearRgb.dxil`。补丁标签 `v2.2.5-mirror1`，ZIP 在 `D:/Projects/Veyra-work/releases/v2.2.5-mirror1`。2.2.5 起便携包为固定 `app/` 目录布局。
-- 用户安装 `C:/Shared/Veyra` 仍为官方 2.2.3 + `v2.2.3-mirror1`（`versions/2.2.3`），尚未升级到 2.2.5。
+- 用户安装 `C:/Shared/Veyra` 已升级为官方 2.2.5（`app/` 布局）+ `v2.2.5-mirror1`；备份在 `_mirror-backup/`（`pre-2.2.5-root`、`2.2.5-app-originals`）；`versions/2.2.1..2.2.3` 保留。
 - 合并上游、构建、测试与打包流程见 [FORK.md](FORK.md)；构建脚本在 `scripts/fork/`。
 - 待定：更新公钥（当前未写入）；GitHub Release 未创建；采集卡交接时的镜像切换与流媒体/DeckLink/Magewell/AMD 实机未验证。记录见 [WORKLOG](WORKLOG.md) 2026-11-24。
 
