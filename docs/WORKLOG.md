@@ -12,6 +12,8 @@
 - 冒烟：`tests/mirror-on-225`（官方包副本 + 补丁），经根目录 `Veyra.exe` 启动 `--mirror-window 4000,7000,11000 --exit-after 13000 sample.mp4`：attach、全屏切换、detach（presented=880），播放器与启动器退出码 0，日志无 ERROR。2.2.5 直接启动 `app/veyra_qml_ui.exe` 只转交给 `Veyra.exe` 并立即返回 0。
 - 标签 `v2.2.5-mirror1`（`56feab50`）与 `v2.2.4`、`v2.2.5` 已推送 fork。补丁 ZIP `Veyra-2.2.5-mirror1-NVIDIA-patch.zip`（SHA-256 `02e6af25…861b`）在 `D:/Projects/Veyra-work/releases/v2.2.5-mirror1`，解压后 5 个文件与冒烟副本一致。
 - 用户安装 `C:/Shared/Veyra`（用户要求，Veyra 已关闭、锁空闲，未启动）：从重新校验哈希的官方 ZIP 放入 `app/`（1911 个文件逐一比对，0 不符），覆盖 5 个补丁文件；根目录 5 个文件换为 2.2.5（`current-version.txt` = `2.2.5`、无 previous）。备份：`_mirror-backup/pre-2.2.5-root`（2.2.3 根文件）、`_mirror-backup/2.2.5-app-originals`（官方 5 个原件）。`runtime_local`、`logs`、`versions/2.2.1..2.2.3` 未动。
+- 2026-12-08 用户实机使用 2.2.5：4K59.94 P010 HDR 正常，4K Pro 修正生效。约 1.5 分钟后（00:44:56Z）出现约 1 s 系统卡顿（显示变化 + LG TV 音频端点空），此后 `capture-driver-age` 从 0 跳到 3.3 s 并以约 9 ms/s 持续增长（00:53Z 达 8.6 s）；Veyra 的 readAge 约 1 ms，积压在驱动侧（推断）。用户确认画面落后数秒，且感觉整体不如 2.2.3。
+- 应用户要求回退（Veyra 已关闭、锁空闲）：`app/` 移到 `_mirror-backup/app-2.2.5-mirror1`；根目录 5 个文件恢复为 `_mirror-backup/pre-2.2.5-root`（2.2.3，哈希一致，`current-version.txt` = `2.2.3`），2.2.5 根文件存 `_mirror-backup/root-2.2.5`；`runtime_local` 先复制到 `_mirror-backup/runtime_local-after-2.2.5`（15 个文件）。`versions/2.2.3` 的 5 个补丁文件与 `v2.2.3-mirror1` 一致。未启动。
 
 ## 2026-12-04 Fork：合并官方 2.2.3
 
