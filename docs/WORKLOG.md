@@ -7,6 +7,8 @@
 - 测试（PATH 加官方 2.2.6 `versions/2.2.6`，TEMP 在 `tmp/tests-226`，`build/full/runtime` junction 改指 2.2.6 runtime）：镜像 GPU `passed=1 debugErrors=0`（含 `MIRROR_PREBLIT`）；VFG GPU 2641 项 0 失败；采集颜色 failures=0（6 个 4K Pro）；HDR 颜色 154 项全过（含 `HDR_P010_CHROMA_CENTRE`）；`ctest -R veyra_live_timing` 通过；`frame-pacing-60hz-gate.py --mode virtual-60hz` PASS（锁定 1804 帧、真实丢帧 0、多刷新重复 0、1% Low 60 fps；`tests/pacing-gate-226`）。
 - 补丁审计：官方 2.2.6 NVIDIA 便携包 SHA-256 `c156812e…f971` 与官方 SHA256SUMS 一致；`versions/2.2.6` 逐文件比对 351 个产物，不同的仍是 5 个文件。
 - 冒烟：`tests/mirror-on-226` 经 `Veyra.exe` 启动：attach、全屏、detach（presented=159），播放器与启动器退出码 0，无 ERROR。2.2.6 启动器首次启动把 `versions/2.2.6` 移为 `app/`，并为该 exe 路径建立独立 NVIDIA DRS 配置（prefer max，日志 `[gpu-power-profile] ... isolated=1`）；测试副本因此留下一个针对 `D:/Projects/Veyra-work/tests/mirror-on-226/app/veyra_qml_ui.exe` 的驱动配置。
+- 标签 `v2.2.6-mirror1`（`2bf10940`）与 `v2.2.6` 已推送 fork。补丁 ZIP `Veyra-2.2.6-mirror1-NVIDIA-patch.zip`（SHA-256 `77bba392…8114`）在 `D:/Projects/Veyra-work/releases/v2.2.6-mirror1`，解压后 5 个文件与冒烟副本一致。fork `main` 用户同意后 `--force-with-lease` 从 `cd93d0b8`（star-history）推到 `v2.2.6`（`c1f37dad`）。
+- 用户安装 `C:/Shared/Veyra`（用户要求，Veyra 已关闭、锁空闲，未启动）：从重新校验哈希的官方 ZIP 放入 `versions/2.2.6`（1936 个文件逐一比对，0 不符），覆盖 5 个补丁文件；根目录 5 个文件换为 2.2.6（`current-version.txt` = `2.2.6`、无 previous）。备份：`_mirror-backup/pre-2.2.6-root`（2.2.3 根文件）、`_mirror-backup/2.2.6-originals`。2.2.6 启动器的清理只删更新暂存目录与固定哈希的退役文件，不动 `versions/2.2.1..2.2.3` 和 `_mirror-backup`。回退 2.2.3：把（届时的）`app/` 移出，恢复 `pre-2.2.6-root`。
 
 ## 2026-12-07 Fork：合并官方 2.2.5
 
