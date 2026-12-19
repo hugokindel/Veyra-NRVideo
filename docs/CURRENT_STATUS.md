@@ -1,6 +1,10 @@
 # 当前项目状态
 
-更新于 2026-12-07。
+更新于 2026-12-18。
+
+**[Veyra 2.2.6](https://github.com/Likely7/Veyra-NRVideo/releases/tag/v2.2.6)** 提供 NVIDIA 和 AMD 标准安装器、标准便携包和四库字幕便携分卷。重点改进采集补帧节奏、VFG 高档内存占用、GTA6 HUD 与游戏字幕保护、小地图补帧及配置恢复。新增全屏录制浮窗、采集配置和 IPTV，移除开场音乐。[完整更新](RELEASE_NOTES_2.2.6.md) · [对应源码](https://github.com/Likely7/Veyra-NRVideo/releases/tag/v2.2.6-sources) · [工作日志](WORKLOG.md)
+
+## 历史版本
 
 - **[Veyra 2.2.5](https://github.com/Likely7/Veyra-NRVideo/releases/tag/v2.2.5) 正式发布**：仅提供绿色便携压缩包（不含 EXE 安装器），分为标准版（`NVIDIA` / `AMD`，不含任何 `GameSub/` 文件、保留界面入口且为内置更新器默认通道，提供 Ed25519 签名在线更新清单 `Veyra-portable-update-v1.json`）与电台字幕完整四库版（`NVIDIA-RadioSub` / `AMD-RadioSub` 双分卷 `.zip.001`/`.zip.002`，根目录 `GameSub/` 预装 `localizationplus-db-2026.12.7` 电台/播客+音乐歌词+NPC+警频四库，首启自动展开且后续在线更新标准版不被覆盖）。核心包含：补帧丝滑（`fgSmooth`）与 60→30 智能兼容联动及固定 60/120 Hz & G-SYNC 节奏修复、后台无感切效、VFG 性能优化版边缘白边与拖影修复、`HudLock` 补帧前擦除与 `SubtitleHold` 弹出/世界 UI 防撕裂重构、D3D12 交换链内字幕与全 HUD 管线（录制/即时回放/虚拟摄像机默认双层后置合成）、上游 [`liusihang/Veyra-LocalizationPlus`](https://github.com/liusihang/Veyra-LocalizationPlus) `dev-26.12.7` 同步与致谢、覆盖安装白名单残留清理与跨版本私有脏缓存清理、内置字幕时间轴对齐、Issue #570 与全量 PR/P0 修复。[完整更新说明](RELEASE_NOTES_2.2.5.md) · [对应源码](https://github.com/Likely7/Veyra-NRVideo/releases/tag/v2.2.5-sources) · [工作日志](WORKLOG.md)。
 
@@ -16,7 +20,8 @@
 
 ## Fork：hugokindel/Veyra-NRVideo `feature/mirror-output`
 
-- 基于官方 2.2.5（2026-12-07 合并 `v2.2.5`，含 2.2.4），加入[镜像窗口](MIRROR_WINDOW_2026-11-20.md)（扩展模式第二窗口，同一最终画面，两屏保留 HDR）与 [Elgato 4K Pro 色度修复](ELGATO_4K_PRO_CHROMA_2026-11-24.md)。全功能构建，exe 依赖（93 个 DLL）与官方 2.2.5 一致。
+- 基于官方 2.2.6（2026-12-19 合并 `v2.2.6`；此前 2026-12-07 合并 `v2.2.5`，含 2.2.4），加入[镜像窗口](MIRROR_WINDOW_2026-11-20.md)（扩展模式第二窗口，同一最终画面，两屏保留 HDR）与 [Elgato 4K Pro 色度修复](ELGATO_4K_PRO_CHROMA_2026-11-24.md)。全功能构建，exe 依赖（93 个 DLL）与官方 2.2.6 一致。
+- 2.2.6 补丁集合（与官方 2.2.6 NVIDIA 便携包 `versions/2.2.6/` 逐文件比对 351 个产物）：同样 5 个文件（exe、`Main.qml`、`ProPage.qml`、`YuvToLinearRgb.dxil`、`P210ToLinearRgb.dxil`）。补丁标签 `v2.2.6-mirror1`，ZIP 在 `D:/Projects/Veyra-work/releases/v2.2.6-mirror1`。2.2.6 包为 `versions/2.2.6/`，首次启动由 `Veyra.exe` 移为 `app/`。
 - 2.2.5 补丁集合（与官方 2.2.5 NVIDIA 便携包 `app/` 逐文件 SHA-256 比对 343 个产物）：`app/veyra_qml_ui.exe`、`app/qml/Veyra/Main.qml`、`ProPage.qml`、`app/shaders/YuvToLinearRgb.dxil`、`app/shaders/P210ToLinearRgb.dxil`。补丁标签 `v2.2.5-mirror1`，ZIP 在 `D:/Projects/Veyra-work/releases/v2.2.5-mirror1`。2.2.5 起便携包为固定 `app/` 目录布局。
 - 用户安装 `C:/Shared/Veyra`：2026-12-08 应用户要求从 2.2.5 + `v2.2.5-mirror1` 回退到官方 2.2.3 + `v2.2.3-mirror1`（`versions/2.2.3`）。2.2.5 的 `app/` 移到 `_mirror-backup/app-2.2.5-mirror1`，2.2.5 根文件在 `_mirror-backup/root-2.2.5`，回退前的设置副本在 `_mirror-backup/runtime_local-after-2.2.5`。原因：用户感觉画面整体不如 2.2.3；会话中 Elgato 驱动在一次系统卡顿后持续积压帧（`capture-driver-age` 从 0 增至 8.6 s），尚未确认与 2.2.5 有关。
 - 合并上游、构建、测试与打包流程见 [FORK.md](FORK.md)；构建脚本在 `scripts/fork/`。

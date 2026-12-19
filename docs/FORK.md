@@ -13,7 +13,7 @@ adds and how to take a new upstream release without losing it. If an upstream me
 | Full-feature build (every optional SDK of the official NVIDIA exe) | MIRROR doc, "Full-feature build" | configure log, dumpbin comparison |
 
 Branch `feature/mirror-output`. `origin` = this fork (push allowed), `upstream` = `Likely7/Veyra-NRVideo`
-(never push, comment or release there). Patch tags `v2.2.1-mirror1..4`, `v2.2.2-mirror1`, `v2.2.3-mirror1`, `v2.2.5-mirror1`; never move a pushed tag.
+(never push, comment or release there). Patch tags `v2.2.1-mirror1..4`, `v2.2.2-mirror1`, `v2.2.3-mirror1`, `v2.2.5-mirror1`, `v2.2.6-mirror1`; never move a pushed tag.
 
 ## Files the fork changes, and what to check in each after a merge
 
@@ -98,6 +98,11 @@ Textual conflicts are the easy part; the 2.2.1 merge merged cleanly and still br
 7. Smoke: copy of the official portable in `D:/Projects/Veyra-work/tests/...`, launch through `Veyra.exe` with
    a fresh copy of the user profile, `--mirror-window 4000,7000,11000 --exit-after 13000 <video>`; expect mirror
    attach/fullscreen/detach and exit code 0. Never launch the user's install to open the capture card.
+   2.2.6 ships `versions/2.2.6/` again, but its `Veyra.exe` moves that folder to `app/` on the first start
+   (only when `current-version.txt` = `2.2.6` with no previous and no `app/` exists). Patch either
+   `versions/2.2.6/` before the first start or `app/` after it. The 2.2.6 launcher also creates an isolated
+   NVIDIA DRS profile (PREFERRED_PSTATE = prefer max) for the exact exe path it starts
+   (`[gpu-power-profile]` in the log); smoke-test copies leave such a profile behind.
    Since 2.2.5 a direct start of `app/veyra_qml_ui.exe` only re-launches the root `Veyra.exe` and exits 0 at
    once; wait on the child `veyra_qml_ui` process for the real exit code. The log is `<package>/logs/veyra-qml.log`.
 8. Commit notes (WORKLOG fork entry), push the branch, new tag `vX.Y.Z-mirrorN`, patch ZIP + SHA256SUMS +
